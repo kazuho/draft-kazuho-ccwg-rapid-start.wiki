@@ -4,7 +4,9 @@ $$
 p(t)=N\frac{C(t)}{R},
 $$
 
-Here $C(t)$ is the current congestion window and $R$ is the smoothed RTT. However, $N=1.25$ is insufficient to sustain slow start's intended doubling every RTT, even under ideal conditions. A larger multiplier, $N=2$, is used in practice; for example, Linux TCP defaults to a slow-start pacing ratio of 200% [2]. Why 2, and how small could this multiplier be?
+Here $C(t)$ is the current congestion window and $R$ is the smoothed RTT.
+
+$N=1.25$ is a sensible choice during congestion avoidance. However, it is insufficient to sustain slow start's intended doubling every RTT, even under ideal conditions. A larger multiplier, $N=2$, is used in practice; for example, Linux TCP defaults to a slow-start pacing ratio of 200% [2]. Why 2, and how small could this multiplier be?
 
 During slow start, each acknowledged byte increases the congestion window by one byte. An ACK therefore makes room for twice the amount it acknowledges: once by removing data from flight, and once by increasing the window.
 
